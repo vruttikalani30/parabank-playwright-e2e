@@ -3,7 +3,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   timeout: 60 * 1000,
-  retries: process.env.CI ? 1 : 0,
+  retries: process.env.CI ? 2 : 0,
   use: {
     // ParaBank lives under /parabank/, so paths in tests are relative (no leading slash)
     baseURL: 'https://parabank.parasoft.com/parabank/',
