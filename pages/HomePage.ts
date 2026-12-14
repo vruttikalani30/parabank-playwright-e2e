@@ -14,7 +14,8 @@ export class HomePage {
 
     for (const item of menu) {
       await this.page.click(`a:has-text("${item}")`);
-      await expect(this.page.locator('h1')).toContainText(item);
+      // Pages contain hidden headings too, so check only the visible one
+      await expect(this.page.getByRole('heading', { name: item }).first()).toBeVisible();
     }
   }
 
