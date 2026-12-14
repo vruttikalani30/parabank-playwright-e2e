@@ -8,6 +8,6 @@ export class LoginPage {
     await this.page.fill('input[name="password"]', password);
     await this.page.click('input[value="Log In"]');
 
-    await expect(this.page.locator('h1')).toHaveText('Accounts Overview');
+    await expect(this.page.getByRole('heading', { name: 'Accounts Overview' })).toBeVisible();
   }
 }

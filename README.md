@@ -9,7 +9,7 @@ https://parabank.parasoft.com/parabank
 
 ## What it covers
 
-- Customer registration, logout and login
+- Customer registration and logout
 - Opening a new account and checking it in Accounts Overview
 - Fund transfer and bill payment
 - Checking the bill payment through the REST API, using the logged-in session

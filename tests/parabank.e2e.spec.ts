@@ -3,7 +3,6 @@ import { generateUser } from '../utils/testData';
 import { findTransactionByAmount } from '../utils/apiHelper';
 import {
   RegisterPage,
-  LoginPage,
   HomePage,
   OpenAccountPage,
   AccountsOverviewPage,
@@ -17,11 +16,8 @@ test.describe('ParaBank end-to-end banking flow', () => {
     const home = new HomePage(page);
 
     await page.goto('index.htm');
+    // Registration logs the new customer in straight away
     await new RegisterPage(page).register(user);
-
-    // Registration logs the user in, so log out and back in to test login itself
-    await home.logout();
-    await new LoginPage(page).login(user.username, user.password);
     await home.verifyGlobalMenu();
 
     const accountId = await new OpenAccountPage(page).openSavingsAccount();

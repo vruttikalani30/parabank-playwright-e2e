@@ -21,8 +21,9 @@ export class RegisterPage {
 
     await this.page.click('input[value="Register"]');
 
+    // The public demo server can be slow, so allow extra time here
     await expect(
       this.page.locator('text=Your account was created successfully')
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 15000 });
   }
 }
